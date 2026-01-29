@@ -1,0 +1,139 @@
+@import "tailwindcss";
+@source "../node_modules/@blocknote/shadcn";
+
+:root {
+  --paper: #fbfaf7;
+  --ink: #1c1b18;
+  --muted: #726c66;
+  --line: #e6e1d8;
+  --accent: #c7a26d;
+  --background: #f6f1e9;
+  --foreground: var(--ink);
+  --card: #fffdfa;
+  --card-foreground: var(--ink);
+  --popover: #fffdfa;
+  --popover-foreground: var(--ink);
+  --muted-foreground: #8a847e;
+  --border: #e1dbd1;
+  --input: #e1dbd1;
+  --ring: #c7a26d;
+  --radius: 0.75rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-mono);
+}
+
+body {
+  min-height: 100%;
+  background:
+    radial-gradient(36rem 36rem at 12% -12%, rgba(208, 186, 150, 0.22), transparent 65%),
+    radial-gradient(32rem 32rem at 92% 8%, rgba(175, 210, 202, 0.18), transparent 62%),
+    linear-gradient(180deg, #fbf9f4 0%, #f1ebe2 100%);
+  color: var(--foreground);
+  font-family: var(--font-body), system-ui, sans-serif;
+}
+
+::selection {
+  background: rgba(199, 162, 109, 0.25);
+}
+
+.title-input {
+  font-family: var(--font-display), "Times New Roman", serif;
+  letter-spacing: -0.02em;
+}
+
+.title-input::placeholder {
+  color: #c2bbb2;
+}
+
+.editor-shell .bn-container {
+  border-radius: 1rem;
+}
+
+.editor-shell .bn-editor {
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.9;
+  color: var(--foreground);
+}
+
+.editor-shell .bn-editor h1,
+.editor-shell .bn-editor h2,
+.editor-shell .bn-editor h3 {
+  font-family: var(--font-display), "Times New Roman", serif;
+  letter-spacing: -0.02em;
+}
+
+.editor-shell .bn-editor h1 {
+  font-size: 2.4rem;
+}
+
+.editor-shell .bn-editor h2 {
+  font-size: 1.9rem;
+}
+
+.editor-shell .bn-editor h3 {
+  font-size: 1.5rem;
+}
+
+.editor-shell .bn-editor [data-placeholder]::before {
+  color: #bdb6ad;
+}
+
+.bn-suggestion-menu {
+  background: var(--card) !important;
+  border: 1px solid #e5ded3 !important;
+  border-radius: 18px !important;
+  box-shadow:
+    0 22px 48px rgba(44, 35, 24, 0.14),
+    0 8px 18px rgba(44, 35, 24, 0.08) !important;
+  padding: 0.55rem !important;
+  min-width: 320px !important;
+  max-height: min(60vh, 520px) !important;
+  overflow: auto !important;
+  overscroll-behavior: contain;
+}
+
+.bn-suggestion-menu [data-radix-scroll-area-viewport] {
+  padding-right: 6px;
+}
+
+.bn-suggestion-menu-label {
+  margin: 0.35rem 0.6rem 0.25rem !important;
+  font-size: 0.68rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.16em !important;
+  text-transform: uppercase !important;
+  color: #9b938a !important;
+}
+
+.bn-suggestion-menu-item {
+  border-radius: 12px !important;
+  padding: 0.55rem 0.7rem !important;
+  color: var(--foreground) !important;
+}
+
+.bn-suggestion-menu-item[aria-selected="true"] {
+  background: #f1eadf !important;
+  color: #1f1a14 !important;
+}
+
+.bn-suggestion-menu-item:hover {
+  background: #f6efe5 !important;
+}
+
+.bn-suggestion-menu-item > div[data-position="left"] {
+  color: #b7afa6 !important;
+}
+
+.bn-suggestion-menu-item > div[data-position="right"] {
+  color: #a59d95 !important;
+}
+
+.bn-suggestion-menu-item .text-xs {
+  color: #a29c95 !important;
+}
