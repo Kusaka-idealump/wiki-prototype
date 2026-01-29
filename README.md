@@ -1,40 +1,63 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# wiki-prototype（Notion風エディタ）
 
-## Getting Started
+BlockNote を使った Notion 風記事エディタのフロントエンド試作です。  
+バックエンド連携はこれから実装予定で、現状はローカル保存が中心です。
 
-First, run the development server:
+## セットアップ
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:4000](http://localhost:4000) with your browser to see the result.
+起動後に開く: http://localhost:4000
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## このリポジトリの内容
+- BlockNote ベースのエディタ（ローカル自動保存）
+- 記事一覧サイドバー（作成 / 選択 / 削除）
+- Create / Update / Delete / Publish ボタン  
+  （ログ出力 + 任意で API リクエスト送信）
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## ローカル保存の仕様
+記事は localStorage に保存されます。
 
-## Docs
+キー:
+- `wiki-prototype:articles:v1`
+- `wiki-prototype:articles:current`
 
-- Backend report (JA): `docs/backend-report-ja.md`
+旧仕様（単一記事）からの移行も自動で行います:
+- `wiki-prototype:article:v1`
 
-## Learn More
+## API シミュレーションと実リクエスト
+ボタンを押すと **必ず console にリクエスト内容をログ出力**します。  
+実際にバックエンドへ送信したい場合は、以下の環境変数を設定してください。
 
-To learn more about Next.js, take a look at the following resources:
+### 環境変数
+`.env.local` を作成:
+```
+NEXT_PUBLIC_API_ENABLED=true
+NEXT_PUBLIC_API_BASE_URL=https://your-api.example.com
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### 想定 API コントラクト（概要）
+- `POST /documents` 作成
+- `PUT /documents/:id` 更新
+- `DELETE /documents/:id` 削除
+- `POST /documents/:id/publish` 公開
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Payload:
+```json
+{
+  "id": "uuid",
+  "title": "Untitled",
+  "content": [/* BlockNote JSON blocks */]
+}
+```
 
-## Deploy on Vercel
+## バックエンド向け設計ドキュメント
+- `docs/backend-report-ja.md`
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## スクリプト
+- `npm run dev`（ポート 4000）
+- `npm run build`
+- `npm run start`
